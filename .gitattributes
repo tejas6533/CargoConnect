@@ -1,10 +1,10 @@
-
-# GitHub language statistics
-
+# Main project languages
 *.py linguist-detectable=true
 *.ts linguist-detectable=true
 *.html linguist-detectable=true
 
-# Hide other languages from statistics
+# Generated JavaScript files
+static/js/*.js linguist-generated=true
+
+# Other files
 *.css linguist-detectable=false
-*.js linguist-detectable=false
