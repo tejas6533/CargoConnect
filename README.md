@@ -85,3 +85,11 @@ Shipments move through these status stages:
 - `static/ts/` - TypeScript source files
 - `static/js/` - Compiled JavaScript
 - `config/` - Django project settings and URLs
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2f6a7c93-8ae3-4303-a456-c4e982b30738" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/70ae22bf-b489-4f84-b67c-b607f3fce746" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/ad901b77-7a85-4634-895e-a4d34ec552a1" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1018d628-df91-4169-a9bd-4f0e22e01d9d" />
+
+
+
