@@ -1,16 +1,17 @@
 
-# Python virtual environment
+# Python
 venv/
-
-# Python cache files
 __pycache__/
 *.py[cod]
+
+# Node dependencies
+node_modules/
 
 # Private files
 .env
 db.sqlite3
 
-# Uploaded and collected files
+# Media and static files
 media/
 staticfiles/
 
