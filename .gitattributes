@@ -1,5 +1,10 @@
+
 # GitHub language statistics
+
 *.py linguist-detectable=true
 *.ts linguist-detectable=true
 *.html linguist-detectable=true
+
+# Hide other languages from statistics
 *.css linguist-detectable=false
+*.js linguist-detectable=false
