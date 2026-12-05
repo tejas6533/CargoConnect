@@ -1,5 +1,8 @@
-# Python
+
+# Python virtual environment
 venv/
+
+# Python cache files
 __pycache__/
 *.py[cod]
 
@@ -7,7 +10,7 @@ __pycache__/
 .env
 db.sqlite3
 
-# Media and static files
+# Uploaded and collected files
 media/
 staticfiles/
 
