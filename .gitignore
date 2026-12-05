@@ -1,0 +1,19 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+
+# Private files
+.env
+db.sqlite3
+
+# Media and static files
+media/
+staticfiles/
+
+# Editor settings
+.vscode/
+.idea/
+
+# Salesforce local files
+.sf/
