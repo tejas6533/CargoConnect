@@ -1,0 +1,1207 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+}
+
+
+/* Products Section */
+
+.product-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12) !important;
+}
+
+.product-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.product-card .card-body {
+    padding: 22px;
+}
+
+.product-card .btn {
+    border-radius: 25px;
+    padding: 8px 22px;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(
+        rgba(0, 25, 65, 0.75),
+        rgba(0, 25, 65, 0.75)
+    ),
+    url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d");
+
+    background-size: cover;
+    background-position: center;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    color: white;
+    padding: 60px 0;
+}
+
+.hero-section h1 {
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.hero-section p {
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+/* Tracking */
+.tracking-section {
+    margin-top: -45px;
+    position: relative;
+}
+
+.tracking-box {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.tracking-box h2 {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Services */
+.section-title {
+    text-align: center;
+    font-weight: bold;
+}
+
+.service-card {
+    background: white;
+    padding: 35px 20px;
+    text-align: center;
+    border-radius: 12px;
+    height: 100%;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+}
+
+.service-card h3 {
+    font-size: 40px;
+}
+
+.service-card h4 {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* About */
+.about-section {
+    background: #eaf1ff;
+}
+
+.about-section p {
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 17px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 34px;
+    }
+
+    .hero-section {
+        min-height: 400px;
+    }
+}
+
+
+/* Shipment Tracking Timeline */
+
+.tracking-timeline {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.progress-step {
+    flex: 1;
+    position: relative;
+}
+
+.progress-step span {
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #dee2e6;
+    color: #555;
+    font-weight: bold;
+}
+
+.progress-step.completed span {
+    background: #198754;
+    color: white;
+}
+
+.progress-step p {
+    font-size: 12px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+@media (max-width: 576px) {
+    .tracking-timeline {
+        gap: 4px;
+    }
+
+    .progress-step p {
+        font-size: 10px;
+    }
+
+    .progress-step span {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+
+/* =========================
+   CUSTOM NAVBAR
+========================= */
+
+.custom-navbar {
+    background: #ffffff;
+    padding: 15px 0;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+    z-index: 1000;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    background: #d9232e;
+    color: #ffffff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 800;
+    margin-right: 10px;
+}
+
+.brand-text {
+    color: #17243a;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.brand-text span {
+    color: #d9232e;
+}
+
+.brand-text small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #718096;
+    margin-top: 5px;
+}
+
+.custom-navbar .nav-link {
+    color: #263449;
+    font-size: 15px;
+    font-weight: 650;
+    padding: 12px 15px !important;
+    transition: 0.3s;
+}
+
+.custom-navbar .nav-link:hover,
+.custom-navbar .nav-link:focus {
+    color: #d9232e;
+}
+
+.nav-cta {
+    background: #d9232e;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.nav-cta:hover {
+    background: #a91520;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.login-link,
+.logout-link {
+    color: #263449;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.login-link:hover,
+.logout-link:hover {
+    color: #d9232e;
+}
+
+.welcome-user {
+    color: #263449;
+    font-weight: 650;
+    font-size: 14px;
+}
+
+
+/* =========================
+   SERVICE CARDS
+========================= */
+
+.core-services-section {
+    background: #f7f8fa;
+    padding: 75px 0 !important;
+    scroll-margin-top: 85px;
+}
+
+.core-services-title {
+    font-size: 42px;
+    font-weight: 800;
+    color: #303943;
+    margin-bottom: 18px;
+}
+
+.core-services-subtitle {
+    max-width: 700px;
+    margin: auto;
+    font-size: 19px;
+    line-height: 1.7;
+    color: #536174;
+}
+
+.core-service-card {
+    background: #ffffff;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition: 0.3s ease;
+}
+
+.core-service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.core-service-image {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.core-service-content {
+    padding: 30px;
+}
+
+.service-category {
+    display: inline-block;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+}
+
+.core-service-content h3 {
+    font-size: 27px;
+    font-weight: 750;
+    color: #17243a;
+    margin-bottom: 15px;
+}
+
+.core-service-content p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #536174;
+    min-height: 110px;
+}
+
+.service-link {
+    display: inline-block;
+    color: #dc2626;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.service-link:hover {
+    color: #991b1b;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.custom-footer {
+    background: #17243a;
+    color: #ffffff;
+    padding: 45px 0 20px;
+    margin-top: 50px;
+}
+
+.custom-footer p {
+    color: #cbd5e1;
+}
+
+.footer-links {
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #ffcc70;
+}
+
+.custom-footer hr {
+    border-color: #64748b;
+}
+
+.copyright {
+    font-size: 13px;
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 991px) {
+
+    .custom-navbar .navbar-collapse {
+        padding: 20px 0;
+    }
+
+    .navbar-actions {
+        flex-wrap: wrap;
+        margin-top: 15px;
+    }
+
+    .custom-navbar .nav-link {
+        padding-left: 0 !important;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .core-services-title {
+        font-size: 32px;
+    }
+
+    .core-services-subtitle {
+        font-size: 16px;
+    }
+
+    .core-service-image {
+        height: 220px;
+    }
+
+    .core-service-content {
+        padding: 24px;
+    }
+}
+
+/* Product Category Page */
+
+.product-page {
+    background: #f7f8fa;
+    min-height: 70vh;
+}
+
+.product-page h1 {
+    color: #17243a;
+    font-size: 40px;
+    font-weight: 800;
+}
+
+.product-page .product-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.product-page .product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12) !important;
+}
+
+.product-page .product-image {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.product-page .card-body {
+    padding: 25px;
+}
+
+.product-label {
+    color: #d9232e;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.product-page .card-body p {
+    min-height: 75px;
+    line-height: 1.6;
+}
+
+.product-page .btn {
+    border-radius: 25px;
+    font-weight: 600;
+    padding: 10px;
+}
+
+#productSearch,
+#categoryFilter {
+    border-radius: 10px;
+    padding: 13px;
+}
+
+#productSearch:focus,
+#categoryFilter:focus {
+    border-color: #d9232e;
+    box-shadow: 0 0 0 0.2rem rgba(217, 35, 46, 0.12);
+}
+
+/* ABOUT CARGOCONNECT */
+
+.about-section {
+    background: #f5f8fc;
+    padding: 90px 0;
+}
+
+.about-tag {
+    display: inline-block;
+    color: #0d6efd;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border-left: 4px solid #0d6efd;
+    padding-left: 12px;
+}
+
+.about-title {
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: 800;
+    line-height: 1.2;
+    color: #14213d;
+}
+
+.about-title span {
+    color: #0d6efd;
+}
+
+.about-description {
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.about-btn {
+    background: #0d6efd;
+    color: white;
+    padding: 13px 27px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.about-btn:hover {
+    background: #084db5;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.about-image-wrapper {
+    position: relative;
+    border-radius: 20px;
+}
+
+.about-image {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+.about-image-card {
+    position: absolute;
+    bottom: 20px;
+    left: -25px;
+    background: white;
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.about-image-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #14213d;
+    margin-bottom: 5px;
+}
+
+.about-image-card p {
+    color: #64748b;
+    margin: 0;
+    font-size: 13px;
+}
+
+.about-stats {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 55px;
+    padding-top: 35px;
+}
+
+.about-stat-card {
+    text-align: center;
+    padding: 20px 10px;
+    background: white;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.about-stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+}
+
+.about-stat-card h3 {
+    color: #0d6efd;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.about-stat-card p {
+    color: #64748b;
+    margin: 0;
+    font-size: 14px;
+}
+
+@media (max-width: 767px) {
+
+    .about-section {
+        padding: 60px 0;
+    }
+
+    .about-image-card {
+        left: 10px;
+        bottom: 10px;
+    }
+
+    .about-image {
+        height: 280px;
+    }
+
+}
+
+
+/* Booking Page Background Image */
+
+
+/* =====================================
+   CARGOCONNECT - MODERN BOOKING PAGE
+===================================== */
+
+.booking-page {
+    background: #f3f6fb;
+    padding: 65px 0 80px;
+    min-height: 85vh;
+}
+
+/* Heading */
+
+.booking-heading {
+    max-width: 680px;
+    margin: 0 auto 35px;
+}
+
+.booking-label {
+    display: inline-block;
+    color: #2563eb;
+    background: #e5efff;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.booking-heading h1 {
+    color: #172b4d;
+    font-size: 42px;
+    font-weight: 800;
+    margin-top: 18px;
+}
+
+.booking-heading h1 span {
+    color: #2563eb;
+}
+
+.booking-heading p {
+    color: #718096;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Booking Steps */
+
+.booking-steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.booking-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #94a3b8;
+}
+
+.booking-step > span {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #e2e8f0;
+    font-weight: 700;
+}
+
+.booking-step.active {
+    color: #172b4d;
+}
+
+.booking-step.active > span {
+    background: #2563eb;
+    color: white;
+}
+
+.booking-step strong {
+    display: block;
+    font-size: 13px;
+}
+
+.booking-step small {
+    font-size: 11px;
+}
+
+.booking-line {
+    width: 75px;
+    height: 2px;
+    background: #dce4ef;
+    margin: 0 18px;
+}
+
+/* Booking Cards */
+
+.booking-card {
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(30, 55, 90, 0.045);
+    transition: all 0.3s ease;
+}
+
+.booking-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(30, 55, 90, 0.08);
+}
+
+/* Card Heading */
+
+.booking-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.booking-card-heading h3 {
+    color: #172b4d;
+    font-size: 18px;
+    font-weight: 750;
+    margin: 0 0 5px;
+}
+
+.booking-card-heading p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Icons */
+
+.booking-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.sender-icon {
+    background: #eaf1ff;
+    color: #2563eb;
+}
+
+.receiver-icon {
+    background: #e8f8f0;
+    color: #16a36a;
+}
+
+.cargo-icon {
+    background: #fff3e5;
+    color: #ed8b24;
+}
+
+/* Input Fields */
+
+.booking-fields label {
+    display: block;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 8px;
+}
+
+.booking-fields input,
+.booking-fields select,
+.booking-fields textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: #f8fafd;
+    border: 1px solid #e1e7f0;
+    border-radius: 9px;
+    color: #172b4d;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.booking-fields input:focus,
+.booking-fields select:focus,
+.booking-fields textarea:focus {
+    background: white;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.booking-fields textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.booking-fields .errorlist {
+    color: #dc3545;
+    font-size: 12px;
+    padding-left: 18px;
+}
+
+/* Submit Area */
+
+.booking-submit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 15px;
+    padding: 24px 30px;
+    margin-top: 25px;
+    box-shadow: 0 5px 20px rgba(30, 55, 90, 0.04);
+}
+
+.booking-submit strong {
+    color: #172b4d;
+    font-size: 16px;
+}
+
+.booking-submit p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+.booking-submit-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.booking-submit-btn:hover {
+    background: #174bbd;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
+}
+
+.booking-submit-btn span {
+    margin-left: 8px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 767px) {
+    .booking-page {
+        padding: 45px 0;
+    }
+
+    .booking-heading h1 {
+        font-size: 32px;
+    }
+
+    .booking-card {
+        padding: 22px;
+    }
+
+    .booking-submit {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .booking-submit-btn {
+        width: 100%;
+    }
+
+    .booking-line {
+        width: 30px;
+        margin: 0 8px;
+    }
+}
+
+/* ===================================
+   CARGOCONNECT PROFESSIONAL FOOTER
+=================================== */
+
+.custom-footer {
+    background: #101d33;
+    color: #cbd5e1;
+    padding: 65px 0 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.custom-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #2563eb, #38bdf8, #f59e0b);
+}
+
+/* Company Brand */
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.footer-logo {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d9232e;
+    color: white;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+}
+
+.footer-brand-name {
+    color: #000000;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.footer-brand-name span {
+    color:#d9232e;
+}
+
+/* Description */
+
+.footer-description {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 340px;
+    margin-bottom: 22px;
+}
+
+/* Section Headings */
+
+.footer-heading {
+    color: white;
+    font-size: 16px;
+    font-weight: 750;
+    margin-bottom: 24px;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.footer-heading::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 35px;
+    height: 3px;
+    border-radius: 5px;
+    background: #3b82f6;
+}
+
+/* Footer Links */
+
+.footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-list li {
+    margin-bottom: 13px;
+}
+
+.footer-list a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-list a:hover {
+    color: #60a5fa;
+    padding-left: 5px;
+}
+
+/* Contact Details */
+
+.footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.footer-contact-item span {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1e3354;
+    color: #60a5fa;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.footer-contact-item p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 5px 0 0;
+    overflow-wrap: anywhere;
+}
+
+/* Social Links */
+
+.footer-social {
+    display: flex;
+    gap: 10px;
+}
+
+.footer-social a {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 9px;
+    background: #1e3354;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    background: #2563eb;
+    transform: translateY(-4px);
+    color: white;
+}
+
+/* Bottom Footer */
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #263750;
+    margin-top: 45px;
+    padding: 22px 0;
+}
+
+.footer-bottom p {
+    color: #8191a8;
+    font-size: 13px;
+    margin: 0;
+}
+
+.footer-bottom strong {
+    color: #dbeafe;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+
+    .custom-footer {
+        padding-top: 45px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+/* ADMIN DASHBOARD */
+
+.admin-dashboard {
+    background: #f4f7fb;
+    min-height: 85vh;
+}
+
+.dashboard-heading h2 {
+    font-weight: 800;
+    color: #14243d;
+}
+
+.dashboard-heading p {
+    color: #7b8798;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e8edf4;
+    box-shadow: 0 5px 20px rgba(20, 36, 61, 0.04);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(20, 36, 61, 0.09);
+}
+
+.stat-card span {
+    color: #718096;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    color: #2563eb;
+    font-size: 34px;
+    font-weight: 800;
+    margin: 12px 0 5px;
+}
+
+.stat-card p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0;
+}
+
+.dashboard-chart-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e8edf4;
+    box-shadow: 0 5px 20px rgba(20, 36, 61, 0.04);
+}
+
+.dashboard-chart-card h4 {
+    color: #14243d;
+    font-weight: 750;
+}
+
+.dashboard-chart-card p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.dashboard-chart-card canvas {
+    max-height: 350px;
+}

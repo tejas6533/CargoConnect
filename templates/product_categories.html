@@ -1,0 +1,318 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Product Categories | CargoConnect{% endblock %}
+
+{% block content %}
+
+<section class="product-page py-5">
+
+    <div class="container">
+
+        <!-- Page Heading -->
+        <div class="text-center mb-5">
+            <h1 class="fw-bold">Product Categories</h1>
+
+            <p class="text-muted">
+                Explore our cargo categories and book your shipment easily.
+            </p>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="row g-3 mb-5">
+
+            <div class="col-md-7">
+                <input
+                    type="text"
+                    id="productSearch"
+                    class="form-control form-control-lg"
+                    placeholder="Search products..."
+                >
+            </div>
+
+            <div class="col-md-5">
+                <select
+                    id="categoryFilter"
+                    class="form-select form-select-lg">
+
+                    <option value="all">All Categories</option>
+                    <option value="Documents">Documents</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Food Items">Food Items</option>
+                    <option value="Other">Other</option>
+
+                </select>
+            </div>
+
+        </div>
+
+        <!-- Product Cards -->
+        <div class="row g-4" id="productContainer">
+
+            <!-- Documents -->
+            <div class="col-lg-4 col-md-6 product-item"
+                 data-category="Documents"
+                 data-name="Documents">
+
+                <div class="card product-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700"
+                        class="product-image"
+                        alt="Documents"
+                    >
+
+                    <div class="card-body">
+
+                        <span class="product-label">DOCUMENTS</span>
+
+                        <h4 class="fw-bold mt-2">Documents</h4>
+
+                        <p class="text-muted">
+                            Secure transportation for important documents,
+                            files and business papers.
+                        </p>
+
+                        <a href="{% url 'documents_products' %}"
+                           class="btn btn-danger w-100">
+                            Explore Documents →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Electronics -->
+            <div class="col-lg-4 col-md-6 product-item"
+                 data-category="Electronics"
+                 data-name="Electronics">
+
+                <div class="card product-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=700"
+                        class="product-image"
+                        alt="Electronics"
+                    >
+
+                    <div class="card-body">
+
+                        <span class="product-label">ELECTRONICS</span>
+
+                        <h4 class="fw-bold mt-2">Electronics</h4>
+
+                        <p class="text-muted">
+                            Shipping for computers, laptops,
+                            gadgets and electronic devices.
+                        </p>
+
+                        <a href="{% url 'electronics_products' %}"
+                           class="btn btn-danger w-100">
+                            Explore Electronics →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Furniture -->
+            <div class="col-lg-4 col-md-6 product-item"
+                 data-category="Furniture"
+                 data-name="Furniture">
+
+                <div class="card product-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700"
+                        class="product-image"
+                        alt="Furniture"
+                    >
+
+                    <div class="card-body">
+
+                        <span class="product-label">FURNITURE</span>
+
+                        <h4 class="fw-bold mt-2">Furniture</h4>
+
+                        <p class="text-muted">
+                            Transportation for home furniture,
+                            office tables, chairs and more.
+                        </p>
+
+                        <a href="{% url 'furniture_products' %}"
+                           class="btn btn-danger w-100">
+                            Explore Furniture →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clothing -->
+            <div class="col-lg-4 col-md-6 product-item"
+                 data-category="Clothing"
+                 data-name="Clothing">
+
+                <div class="card product-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700"
+                        class="product-image"
+                        alt="Clothing"
+                    >
+
+                    <div class="card-body">
+
+                        <span class="product-label">CLOTHING</span>
+
+                        <h4 class="fw-bold mt-2">Clothing</h4>
+
+                        <p class="text-muted">
+                            Delivery for garments, fashion products
+                            and textile materials.
+                        </p>
+
+                        <a href="{% url 'clothing_products' %}"
+                           class="btn btn-danger w-100">
+                            Explore Clothing →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food Items -->
+            <div class="col-lg-4 col-md-6 product-item"
+                 data-category="Food Items"
+                 data-name="Food Items">
+
+                <div class="card product-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=700"
+                        class="product-image"
+                        alt="Food Items"
+                    >
+
+                    <div class="card-body">
+
+                        <span class="product-label">FOOD ITEMS</span>
+
+                        <h4 class="fw-bold mt-2">Food Items</h4>
+
+                        <p class="text-muted">
+                            Transportation for packaged food
+                            and grocery products.
+                        </p>
+
+                        <a href="{% url 'food_products' %}"
+                           class="btn btn-danger w-100">
+                            Explore Food Items →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other -->
+            <div class="col-lg-4 col-md-6 product-item"
+                 data-category="Other"
+                 data-name="Other">
+
+                <div class="card product-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=700"
+                        class="product-image"
+                        alt="Other Cargo"
+                    >
+
+                    <div class="card-body">
+
+                        <span class="product-label">OTHER CARGO</span>
+
+                        <h4 class="fw-bold mt-2">Other</h4>
+
+                        <p class="text-muted">
+                            Shipping solutions for other types
+                            of cargo and general goods.
+                        </p>
+
+                        <a href="{% url 'other_products' %}"
+                           class="btn btn-danger w-100">
+                            Explore Other Cargo →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- No Results -->
+        <div id="noResults" class="text-center py-5" style="display:none;">
+
+            <h4>No products found</h4>
+
+            <p class="text-muted">
+                Try another search or category.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Product Filter JavaScript -->
+<script>
+
+    const searchInput = document.getElementById('productSearch');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const productItems = document.querySelectorAll('.product-item');
+    const noResults = document.getElementById('noResults');
+
+    function filterProducts() {
+
+        const searchText = searchInput.value.toLowerCase().trim();
+        const selectedCategory = categoryFilter.value;
+
+        let visibleCount = 0;
+
+        productItems.forEach(function(product) {
+
+            const productName = product.dataset.name.toLowerCase();
+            const productCategory = product.dataset.category;
+
+            const matchesSearch = productName.includes(searchText);
+
+            const matchesCategory =
+                selectedCategory === 'all' ||
+                selectedCategory === productCategory;
+
+            if (matchesSearch && matchesCategory) {
+
+                product.style.display = '';
+                visibleCount++;
+
+            } else {
+
+                product.style.display = 'none';
+
+            }
+
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? 'block' : 'none';
+
+    }
+
+    searchInput.addEventListener('input', filterProducts);
+    categoryFilter.addEventListener('change', filterProducts);
+
+</script>
+
+{% endblock %}

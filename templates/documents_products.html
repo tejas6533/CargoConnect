@@ -1,0 +1,186 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ category_data.title }} Products | CargoConnect{% endblock %}
+
+{% block content %}
+
+<style>
+    .category-page {
+        background: #f8fafc;
+        min-height: 100vh;
+    }
+
+    .category-heading {
+        padding: 45px 0 30px;
+    }
+
+    .category-heading h1 {
+        font-size: 38px;
+        font-weight: 800;
+        color: #172554;
+    }
+
+    .category-heading p {
+        color: #64748b;
+        font-size: 16px;
+    }
+
+    .category-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    .category-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    }
+
+    .category-image {
+        height: 220px;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .category-card .card-body {
+        padding: 23px;
+    }
+
+    .product-tag {
+        display: inline-block;
+        background: #e0e7ff;
+        color: #3730a3;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 20px;
+        letter-spacing: 1px;
+    }
+
+    .category-card h5 {
+        font-weight: 700;
+        color: #172554;
+        margin-top: 14px;
+    }
+
+    .category-card p {
+        color: #64748b;
+        font-size: 14px;
+        min-height: 48px;
+    }
+
+    .book-button {
+        background: #dc2626;
+        color: white;
+        border: none;
+        padding: 11px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .book-button:hover {
+        background: #b91c1c;
+        color: white;
+    }
+
+    .back-link {
+        text-decoration: none;
+        color: #2563eb;
+        font-weight: 600;
+    }
+</style>
+
+<section class="category-page py-4">
+
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="category-heading text-center">
+
+            <a href="{% url 'product_categories' %}" class="back-link">
+                ← Back to Categories
+            </a>
+
+            <h1 class="mt-4">{{ category_data.title }} Products</h1>
+
+            <p>{{ category_data.description }}</p>
+
+        </div>
+
+        <!-- Products -->
+        <div class="row g-4">
+
+            {% for product in category_data.items %}
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card category-card h-100">
+
+                    <img
+                        src="{{ product.image }}"
+                        class="category-image"
+                        alt="{{ product.name }}"
+                    >
+
+                    <div class="card-body">
+
+                        <span class="product-tag">
+                            {{ product.tag }}
+                        </span>
+
+                        <h5>{{ product.name }}</h5>
+
+                        <p>{{ product.description }}</p>
+
+                        <a
+                            href="{% url 'book_shipment' %}?cargo_type={{ category_data.cargo_type|urlencode }}"
+                            class="btn book-button w-100"
+                        >
+                            Book Cargo →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center">
+                <p class="text-muted">No products available in this category.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Bottom Section -->
+        <div class="text-center py-5">
+
+            <h4 class="fw-bold">
+                Need to ship other {{ category_data.title|lower }} products?
+            </h4>
+
+            <p class="text-muted">
+                CargoConnect provides reliable transportation solutions
+                for different types of {{ category_data.title|lower }}.
+            </p>
+
+            <a
+                href="{% url 'book_shipment' %}?cargo_type={{ category_data.cargo_type|urlencode }}"
+                class="btn btn-danger px-4 py-2"
+            >
+                Book {{ category_data.title }} Shipment
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

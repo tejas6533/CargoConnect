@@ -1,0 +1,207 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Book Cargo | CargoConnect{% endblock %}
+
+{% block content %}
+
+<section class="booking-page">
+
+    <div class="container">
+
+        <!-- Page Heading -->
+        <div class="booking-heading text-center">
+            <span class="booking-label">CARGOCONNECT SERVICES</span>
+            <h1>Book Your <span>Cargo</span></h1>
+            <p>Ship smarter, faster and safer. Complete the details below to schedule your shipment.</p>
+        </div>
+
+        <!-- Booking Steps -->
+        <div class="booking-steps">
+            <div class="booking-step active">
+                <span>1</span>
+                <div>
+                    <strong>Shipment Details</strong>
+                    <small>Enter information</small>
+                </div>
+            </div>
+
+            <div class="booking-line"></div>
+
+            <div class="booking-step">
+                <span>2</span>
+                <div>
+                    <strong>Confirmation</strong>
+                    <small>Review booking</small>
+                </div>
+            </div>
+        </div>
+
+        <form method="POST" class="booking-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="row g-4">
+
+                <!-- Sender Details -->
+                <div class="col-lg-6">
+                    <div class="booking-card h-100">
+
+                        <div class="booking-card-heading">
+                            <div class="booking-icon sender-icon">↗</div>
+                            <div>
+                                <h3>Sender Information</h3>
+                                <p>Where is your cargo coming from?</p>
+                            </div>
+                        </div>
+
+                        <div class="booking-fields">
+
+                            <div class="mb-3">
+                                {{ form.sender_name.label_tag }}
+                                {{ form.sender_name }}
+                                {{ form.sender_name.errors }}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form.sender_phone.label_tag }}
+                                {{ form.sender_phone }}
+                                {{ form.sender_phone.errors }}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form.sender_address.label_tag }}
+                                {{ form.sender_address }}
+                                {{ form.sender_address.errors }}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Receiver Details -->
+                <div class="col-lg-6">
+                    <div class="booking-card h-100">
+
+                        <div class="booking-card-heading">
+                            <div class="booking-icon receiver-icon">↙</div>
+                            <div>
+                                <h3>Receiver Information</h3>
+                                <p>Where should we deliver your cargo?</p>
+                            </div>
+                        </div>
+
+                        <div class="booking-fields">
+
+                            <div class="mb-3">
+                                {{ form.receiver_name.label_tag }}
+                                {{ form.receiver_name }}
+                                {{ form.receiver_name.errors }}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form.receiver_phone.label_tag }}
+                                {{ form.receiver_phone }}
+                                {{ form.receiver_phone.errors }}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form.receiver_address.label_tag }}
+                                {{ form.receiver_address }}
+                                {{ form.receiver_address.errors }}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cargo Details -->
+                <div class="col-12">
+                    <div class="booking-card">
+
+                        <div class="booking-card-heading">
+                            <div class="booking-icon cargo-icon">▣</div>
+                            <div>
+                                <h3>Cargo Details</h3>
+                                <p>Tell us about the shipment you want to send.</p>
+                            </div>
+                        </div>
+
+                        <div class="row booking-fields">
+
+                            <!-- Cargo Type -->
+                            <div class="col-lg-4 col-md-6 mb-3">
+                                {{ form.cargo_type.label_tag }}
+                                {{ form.cargo_type }}
+                                {{ form.cargo_type.errors }}
+                            </div>
+
+                            <!-- Product Name -->
+                            <div class="col-lg-4 col-md-6 mb-3">
+                                {{ form.product_name.label_tag }}
+                                {{ form.product_name }}
+                                {{ form.product_name.errors }}
+                            </div>
+
+                            <!-- Unit -->
+                            <div class="col-lg-4 col-md-6 mb-3">
+                                {{ form.unit.label_tag }}
+                                {{ form.unit }}
+                                {{ form.unit.errors }}
+                            </div>
+
+                            <!-- Transport Type -->
+                            <div class="col-lg-4 col-md-6 mb-3">
+                                {{ form.transport_type.label_tag }}
+                                {{ form.transport_type }}
+                                {{ form.transport_type.errors }}
+                            </div>
+
+                            <!-- Weight -->
+                            <div class="col-lg-4 col-md-6 mb-3">
+                                {{ form.weight.label_tag }}
+                                {{ form.weight }}
+                                {{ form.weight.errors }}
+                            </div>
+
+                            <!-- Shipment Date -->
+                            <div class="col-lg-4 col-md-6 mb-3">
+                                {{ form.shipment_date.label_tag }}
+                                {{ form.shipment_date }}
+                                {{ form.shipment_date.errors }}
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Submit Area -->
+            <div class="booking-submit">
+
+                <div>
+                    <strong>Ready to ship?</strong>
+                    <p>Review your details before confirming your booking.</p>
+                </div>
+
+                <button type="submit" class="booking-submit-btn">
+                    Confirm Cargo Booking <span>→</span>
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
+

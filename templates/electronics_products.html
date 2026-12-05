@@ -1,0 +1,321 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Electronics Products | CargoConnect{% endblock %}
+
+{% block content %}
+
+<style>
+    .electronics-page {
+        background: #f8fafc;
+        min-height: 100vh;
+    }
+
+    .electronics-heading {
+        padding: 45px 0 30px;
+    }
+
+    .electronics-heading h1 {
+        font-size: 38px;
+        font-weight: 800;
+        color: #172554;
+    }
+
+    .electronics-heading p {
+        color: #64748b;
+        font-size: 16px;
+    }
+
+    .electronics-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    .electronics-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    }
+
+    .electronics-image {
+        height: 220px;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .electronics-card .card-body {
+        padding: 23px;
+    }
+
+    .product-tag {
+        display: inline-block;
+        background: #e0e7ff;
+        color: #3730a3;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 20px;
+        letter-spacing: 1px;
+    }
+
+    .electronics-card h5 {
+        font-weight: 700;
+        color: #172554;
+        margin-top: 14px;
+    }
+
+    .electronics-card p {
+        color: #64748b;
+        font-size: 14px;
+        min-height: 48px;
+    }
+
+    .book-button {
+        background: #dc2626;
+        color: white;
+        border: none;
+        padding: 11px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .book-button:hover {
+        background: #b91c1c;
+        color: white;
+    }
+
+    .back-link {
+        text-decoration: none;
+        color: #2563eb;
+        font-weight: 600;
+    }
+</style>
+
+<section class="electronics-page py-4">
+
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="electronics-heading text-center">
+
+            <a href="{% url 'product_categories' %}" class="back-link">
+                ← Back to Categories
+            </a>
+
+            <h1 class="mt-4">Electronics Products</h1>
+
+            <p>
+                Reliable and secure transportation for your electronic products.
+            </p>
+
+        </div>
+
+        <!-- Products -->
+        <div class="row g-4">
+
+            <!-- Mobile Phones -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card electronics-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800"
+                        class="electronics-image"
+                        alt="Mobile Phones"
+                    >
+
+                    <div class="card-body">
+
+                        <span class="product-tag">MOBILE DEVICES</span>
+
+                        <h5>Mobile Phones</h5>
+
+                        <p>
+                            Secure shipping for smartphones, mobile devices
+                            and related accessories.
+                        </p>
+
+                        <a href="{% url 'book_shipment' %}?cargo_type=Electronics"
+                           class="btn book-button w-100">
+                            Book Cargo →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Laptops -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card electronics-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800"
+                        class="electronics-image"
+                        alt="Laptops"
+                    >
+
+                    <div class="card-body">
+
+                        <span class="product-tag">COMPUTERS</span>
+
+                        <h5>Laptops</h5>
+
+                        <p>
+                            Safe transportation for personal laptops,
+                            business laptops and notebooks.
+                        </p>
+
+                        <a href="{% url 'book_shipment' %}?cargo_type=Electronics"
+                           class="btn book-button w-100">
+                            Book Cargo →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop Computers -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card electronics-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=800"
+                        class="electronics-image"
+                        alt="Desktop Computers"
+                    >
+
+                    <div class="card-body">
+
+                        <span class="product-tag">COMPUTER SYSTEMS</span>
+
+                        <h5>Desktop Computers</h5>
+
+                        <p>
+                            Transportation for desktop computers,
+                            monitors and computer components.
+                        </p>
+
+                        <a href="{% url 'book_shipment' %}?cargo_type=Electronics"
+                           class="btn book-button w-100">
+                            Book Cargo →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Televisions -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card electronics-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800"
+                        class="electronics-image"
+                        alt="Televisions"
+                    >
+
+                    <div class="card-body">
+
+                        <span class="product-tag">HOME ELECTRONICS</span>
+
+                        <h5>Televisions</h5>
+
+                        <p>
+                            Careful handling and transportation for TVs
+                            and home entertainment devices.
+                        </p>
+
+                        <a href="{% url 'book_shipment' %}?cargo_type=Electronics"
+                           class="btn book-button w-100">
+                            Book Cargo →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cameras -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card electronics-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800"
+                        class="electronics-image"
+                        alt="Digital Cameras"
+                    >
+
+                    <div class="card-body">
+
+                        <span class="product-tag">PHOTOGRAPHY</span>
+
+                        <h5>Digital Cameras</h5>
+
+                        <p>
+                            Shipping for digital cameras,
+                            photography equipment and lenses.
+                        </p>
+
+                        <a href="{% url 'book_shipment' %}?cargo_type=Electronics"
+                           class="btn book-button w-100">
+                            Book Cargo →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Headphones -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card electronics-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800"
+                        class="electronics-image"
+                        alt="Headphones"
+                    >
+
+                    <div class="card-body">
+
+                        <span class="product-tag">ACCESSORIES</span>
+
+                        <h5>Headphones & Accessories</h5>
+
+                        <p>
+                            Delivery for headphones, speakers,
+                            chargers and electronic accessories.
+                        </p>
+
+                        <a href="{% url 'book_shipment' %}?cargo_type=Electronics"
+                           class="btn book-button w-100">
+                            Book Cargo →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Section -->
+        <div class="text-center py-5">
+
+            <h4 class="fw-bold">Need to ship other electronics?</h4>
+
+            <p class="text-muted">
+                CargoConnect provides transportation solutions
+                for different types of electronic products.
+            </p>
+
+            <a href="{% url 'book_shipment' %}?cargo_type=Electronics"
+               class="btn btn-danger px-4 py-2">
+                Book Electronics Shipment
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,165 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard | CargoConnect{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4 admin-dashboard">
+
+    <!-- Dashboard Heading -->
+    <div class="dashboard-heading mb-4">
+        <h2>Admin Dashboard</h2>
+        <p>Welcome to CargoConnect management system.</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <span>Total Shipments</span>
+                <h2 id="total-shipments">{{ total_shipments }}</h2>
+                <p>All registered shipments</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <span>Delivered</span>
+                <h2 id="delivered-shipments">{{ delivered_shipments }}</h2>
+                <p>Successfully delivered</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <span>Pending</span>
+                <h2 id="pending-shipments">{{ pending_shipments }}</h2>
+                <p>Awaiting delivery</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <span>Total Customers</span>
+                <h2 id="total-customers">{{ total_customers }}</h2>
+                <p>Registered customers</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Shipment Overview Chart -->
+    <div class="dashboard-chart-card">
+
+        <h4>Shipment Overview</h4>
+        <p>Monthly shipment statistics</p>
+
+        {{ chart_labels|json_script:"chart-labels" }}
+        {{ chart_data|json_script:"chart-data" }}
+
+        <canvas id="shipmentChart"></canvas>
+
+    </div>
+
+
+    <!-- Recent Shipments Table -->
+    <div class="recent-shipments-card mt-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+                <h4>Recent Shipments</h4>
+                <p>Latest cargo booking records</p>
+            </div>
+
+            <span class="shipment-count">
+                Latest 10
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Tracking ID</th>
+                        <th>Customer</th>
+                        <th>Cargo Type</th>
+                        <th>Shipment Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for shipment in recent_shipments %}
+
+                    <tr>
+
+                        <td>
+                            <strong>{{ shipment.tracking_id }}</strong>
+                        </td>
+
+                        <td>{{ shipment.customer.username }}</td>
+
+                        <td>{{ shipment.cargo_type }}</td>
+
+                        <td>
+                            {{ shipment.shipment_date|date:"d M Y" }}
+                        </td>
+
+                        <td>
+
+                            <span class="status-badge
+                                {% if shipment.status == 'Delivered' %}
+                                    status-delivered
+                                {% elif shipment.status == 'In Transit' %}
+                                    status-transit
+                                {% elif shipment.status == 'Booked' %}
+                                    status-booked
+                                {% else %}
+                                    status-pending
+                                {% endif %}">
+
+                                {{ shipment.status }}
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="text-center py-4">
+                            No shipments available yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+<!-- TypeScript Compiled JavaScript -->
+{% block extra_js %}
+
+<script type="module" src="{% static 'js/admin_dashboard.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,308 @@
+
+{% extends 'base.html' %}
+
+{% block title %}CargoConnect | Home{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+
+                <h1>Reliable Cargo & Logistics Solutions</h1>
+
+                <p>
+                    Fast, secure and reliable cargo delivery
+                    solutions for your business and personal needs.
+                </p>
+
+                <a href="#track" class="btn btn-warning btn-lg mt-3">
+                    Track Your Shipment
+                </a>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Tracking Section -->
+<section class="container tracking-section" id="track">
+
+    <div class="tracking-box shadow">
+
+        <h2>Track Your Shipment</h2>
+
+        <p>Enter your tracking number to check shipment status.</p>
+
+        <form action="{% url 'track_shipment' %}" method="GET">
+
+            <div class="input-group">
+
+                <input
+                    type="text"
+                    name="tracking_id"
+                    class="form-control"
+                    placeholder="Enter Tracking ID"
+                    required
+                >
+
+                <button class="btn btn-primary" type="submit">
+                    Track Now
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- Core Services Section -->
+<section class="core-services-section" id="services">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="core-services-title">
+                Core Services
+            </h2>
+
+            <p class="core-services-subtitle">
+                Managed transportation solutions for your cargo,
+                delivered safely and reliably to your destination.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Air Freight -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="core-service-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900"
+                        class="core-service-image"
+                        alt="Air Freight"
+                    >
+
+                    <div class="core-service-content">
+
+                        <span class="service-category">
+                            AIR FREIGHT LOGISTICS
+                        </span>
+
+                        <h3>Air Freight</h3>
+
+                        <p>
+                            Fast and secure air transportation
+                            for urgent shipments, valuable goods
+                            and time-sensitive deliveries.
+                        </p>
+
+                        <a href="{% url 'book_shipment' %}"
+                           class="service-link">
+                            Book Shipment →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Sea Cargo -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="core-service-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=900"
+                        class="core-service-image"
+                        alt="Sea Cargo"
+                    >
+
+                    <div class="core-service-content">
+
+                        <span class="service-category">
+                            SEA CARGO LOGISTICS
+                        </span>
+
+                        <h3>Sea Cargo</h3>
+
+                        <p>
+                            Affordable ocean transportation
+                            for large shipments, containers
+                            and international cargo deliveries.
+                        </p>
+
+                        <a href="{% url 'book_shipment' %}"
+                           class="service-link">
+                            Book Shipment →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Road Transport -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="core-service-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=900"
+                        class="core-service-image"
+                        alt="Road Transport"
+                    >
+
+                    <div class="core-service-content">
+
+                        <span class="service-category">
+                            ROAD TRANSPORT LOGISTICS
+                        </span>
+
+                        <h3>Road Transport</h3>
+
+                        <p>
+                            Reliable local and long-distance
+                            transportation for cargo delivery
+                            across different cities.
+                        </p>
+
+                        <a href="{% url 'book_shipment' %}"
+                           class="service-link">
+                            Book Shipment →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- About CargoConnect Section -->
+<section class="about-section" id="about">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <!-- Left Content -->
+            <div class="col-lg-6">
+
+                <span class="about-tag">
+                    ABOUT CARGOCONNECT
+                </span>
+
+                <h2 class="about-title mt-3">
+                    Connecting Businesses.<br>
+                    <span>Delivering Possibilities.</span>
+                </h2>
+
+                <p class="about-description mt-4">
+                    CargoConnect is a modern cargo and logistics
+                    management platform designed to make shipping
+                    simple, reliable and efficient.
+                </p>
+
+                <p class="about-description">
+                    We connect businesses and customers with smarter
+                    transportation and shipment management solutions.
+                    From booking cargo to tracking deliveries,
+                    CargoConnect helps you stay connected with your
+                    shipments at every step of the journey.
+                </p>
+
+                <a href="{% url 'book_shipment' %}"
+                   class="btn about-btn mt-3">
+                    Ship With Us →
+                </a>
+
+            </div>
+
+
+            <!-- Right Image -->
+            <div class="col-lg-6">
+
+                <div class="about-image-wrapper">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1000&q=85"
+                        alt="CargoConnect Logistics"
+                        class="about-image"
+                    >
+
+                    <div class="about-image-card">
+
+                        <h3>Smart Logistics</h3>
+
+                        <p>
+                            Making every shipment journey easier.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Company Highlights -->
+        <div class="row g-4 about-stats">
+
+            <div class="col-6 col-md-3">
+                <div class="about-stat-card">
+                    <h3>24/7</h3>
+                    <p>Shipment Access</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="about-stat-card">
+                    <h3>100%</h3>
+                    <p>Tracking Visibility</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="about-stat-card">
+                    <h3>3+</h3>
+                    <p>Transport Services</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="about-stat-card">
+                    <h3>Easy</h3>
+                    <p>Online Booking</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
